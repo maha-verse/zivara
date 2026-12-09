@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSR Engineering College</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        /* Header */
+        header {
+            background:darkmagenta;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 27px;
+            color: #ffcc33;
+        }
+
+        .logo p {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #ffcc33;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 480px;
+            background:
+            linear-gradient(rgba(0,20,45,0.7),
+            rgba(0,20,45,0.7)),
+            url("https://images.unsplash.com/photo-1562774053-701939374585?w=1600");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #ffcc33;
+            color: #092c50;
+            padding: 13px 28px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        /* About Section */
+        .about {
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .about h2, .courses h2, .facilities h2 {
+            color: #092c50;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Courses */
+        .courses {
+            padding: 50px 8%;
+            text-align: center;
+            background: #eaf1f8;
+        }
+
+        .course-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .course-box {
+            background: white;
+            width: 230px;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+            transition: 0.3s;
+        }
+
+        .course-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .course-box h3 {
+            color: #0b477d;
+            margin-bottom: 12px;
+        }
+
+        .course-box p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Facilities */
+        .facilities {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .facility-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .facility-box {
+            background: #092c50;
+            color: white;
+            padding: 25px;
+            width: 220px;
+            border-radius: 10px;
+        }
+
+        .facility-box h3 {
+            color: #ffcc33;
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+        .contact {
+            background: #eaf1f8;
+            text-align: center;
+            padding: 50px 20px;
+            line-height: 2;
+        }
+
+        .contact h2 {
+            color: #092c50;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background:darkmagenta;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>PSR ENGINEERING COLLEGE</h1>
+            <p>Knowledge • Innovation • Excellence</p>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#courses">Courses</a>
+            <a href="#facilities">Facilities</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div>
+            <h2>Welcome to PSR Engineering College</h2>
+            <p>Building Bright Futures Through Quality Education</p>
+            <a href="#courses" class="btn">Explore Courses</a>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Our College</h2>
+        <p>
+            PSR Engineering College is dedicated to providing
+            quality technical education and developing skilled
+            professionals. We encourage innovation, creativity,
+            leadership and academic excellence among students.
+            Our goal is to prepare students for a successful future.
+        </p>
+    </section>
+
+    <section class="courses" id="courses">
+        <h2>Our Departments</h2>
+
+        <div class="course-container">
+
+            <div class="course-box">
+                <h3>Computer Science</h3>
+                <p>Learn programming, software development
+                and modern technologies.</p>
+            </div>
+
+            <div class="course-box">
+                <h3>Information Technology</h3>
+                <p>Explore networking, databases and
+                information systems.</p>
+            </div>
+
+            <div class="course-box">
+                <h3>Mechanical Engineering</h3>
+                <p>Discover machines, manufacturing
+                and engineering design.</p>
+            </div>
+
+            <div class="course-box">
+                <h3>Electronics Engineering</h3>
+                <p>Learn electronics, circuits and
+                communication technologies.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="facilities" id="facilities">
+        <h2>Our Facilities</h2>
+
+        <div class="facility-container">
+
+            <div class="facility-box">
+                <h3>Library</h3>
+                <p>A peaceful place for learning and research.</p>
+            </div>
+
+            <div class="facility-box">
+                <h3>Laboratories</h3>
+                <p>Modern labs for practical learning.</p>
+            </div>
+
+            <div class="facility-box">
+                <h3>Sports</h3>
+                <p>Encouraging fitness and teamwork.</p>
+            </div>
+
+            <div class="facility-box">
+                <h3>Hostel</h3>
+                <p>Comfortable accommodation for students.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>PSR Engineering College, Tamil Nadu, India</p>
+        <p>Email: info@psrec.ac.in</p>
+        <p>Website: www.psrec.ac.in</p>
+    </section>
+
+    <footer>
+        <p>© 2026 PSR Engineering College. All Rights Reserved.</p>
+        <p>Designed with ❤️ for Education by maha mahi.</p>
+    </footer>
+
+</body>
+</html>

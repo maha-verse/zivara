@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIVARA | Jewellery Boutique</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+body {
+    background: #fff7eb;
+    color: #4b1422;
+}
+
+/* HEADER */
+
+header {
+    background: #3b0715;
+    color: #f5d58b;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo h1 {
+    font-size: 35px;
+    letter-spacing: 6px;
+}
+
+.logo p {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #f5d58b;
+    border-bottom: 2px solid #f5d58b;
+}
+
+/* PAGE SWITCHING */
+
+.page {
+    display: none;
+    min-height: 65vh;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME HERO */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 60px 9%;
+    background:
+    linear-gradient(90deg,#3b0715 5%,rgba(59,7,21,.85) 48%,rgba(59,7,21,.1)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_UHWCouCvXDMWVQP9WMJiL2pmGdic-qgNn2HThAp07A&s=10")
+    center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero h2 {
+    font-size: 65px;
+    color: #f5d58b;
+    letter-spacing: 5px;
+}
+
+.hero h3 {
+    font-size: 30px;
+    color: #f5d58b;
+    font-style: italic;
+    margin: 12px 0 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.gold-button {
+    display: inline-block;
+    margin-top: 25px;
+    background: #d5a64c;
+    color: #3b0715;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.gold-button:hover {
+    background: #f5d58b;
+}
+
+/* GOLD AND SILVER RATES */
+
+.rate-section {
+    background: #fff1d6;
+    padding: 35px 5%;
+    text-align: center;
+}
+
+.rate-section h2 {
+    color: #641b2b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.rate-section .rate-date {
+    color: #76515a;
+    margin-bottom: 25px;
+}
+
+.rate-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.rate-card {
+    background: #3b0715;
+    color: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddc8aa;
+}
+
+.rate-card h3 {
+    color: #f5d58b;
+    margin-bottom: 12px;
+    font-size: 22px;
+}
+
+.rate-card p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.rate-card span {
+    display: block;
+    color: #f5d58b;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.rate-note {
+    max-width: 900px;
+    margin: 20px auto 0;
+    color: #76515a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BANNERS */
+
+.banner {
+    background: #480c1c;
+    color: #f5d58b;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.banner h2 {
+    font-size: 36px;
+}
+
+.banner p {
+    color: white;
+    margin-top: 10px;
+}
+
+.section-title {
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: #641b2b;
+}
+
+.section-title p {
+    margin-top: 8px;
+    color: #76515a;
+}
+
+/* COLLECTIONS AND PRODUCTS */
+
+.collections,
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+    padding: 25px 5%;
+}
+
+.collection-card {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.collection-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.collection-card:hover img {
+    transform: scale(1.08);
+}
+
+.collection-card h3 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    background: rgba(59,7,21,.9);
+    color: #f5d58b;
+}
+
+.product-card,
+.model-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 3px 12px #ddc8aa;
+    transition: .3s;
+}
+
+.product-card:hover,
+.model-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card h3,
+.model-card h3 {
+    color: #8b5a32;
+    margin: 13px 8px 7px;
+}
+
+.product-card p,
+.model-card p {
+    padding: 0 12px 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* FILTER BUTTONS */
+
+.filters {
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.filters button {
+    background: #4b1422;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.filters button.selected,
+.filters button:hover {
+    background: #bd9251;
+    color: #3b0715;
+}
+
+/* MODELS */
+
+.models-section {
+    background: #480c1c;
+    padding: 30px 4%;
+    color: white;
+}
+
+.models-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+    padding: 25px 4%;
+}
+
+.model-card img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+.model-info {
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.model-info h2 {
+    color: #f5d58b;
+    margin-bottom: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    padding: 45px 25px 60px;
+    font-size: 18px;
+    line-height: 2;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: #3b0715;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.contact-section h2 {
+    color: #f5d58b;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    line-height: 2.2;
+}
+
+.contact-section a {
+    color: #f5d58b;
+    text-decoration: none;
+}
+
+/* FOOTER */
+
+footer {
+    background: #27030d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+footer span {
+    color: #f5d58b;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 40px 7%;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero h3 {
+        font-size: 24px;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .model-card img {
+        height: 340px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">
+        <h1>✿ ZIVARA</h1>
+        <p>THE ART OF ELEGANCE</p>
+    </div>
+
+    <nav>
+        <a onclick="showPage('home',this)" class="active">Home</a>
+        <a onclick="showPage('collections',this)">Collections</a>
+        <a onclick="showPage('models',this)">Our Models</a>
+        <a onclick="showPage('bestsellers',this)">Best Sellers</a>
+        <a onclick="showPage('about',this)">About Us</a>
+        <a onclick="showPage('contact',this)">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page active">
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>ZIVARA</h2>
+            <h3>Elegance That Lasts Forever</h3>
+
+            <p>
+                Discover the beauty of timeless jewellery.
+                Celebrate every special moment with ZIVARA.
+                Explore our exclusive gold, silver, diamond
+                and platinum collections.
+            </p>
+
+            <button class="gold-button"
+                onclick="showPage('collections')">
+                Explore Collections →
+            </button>
+        </div>
+    </section>
+
+    <!-- TODAY'S GOLD AND SILVER RATE -->
+
+    <section class="rate-section">
+        <h2>Today's Gold &amp; Silver Rate</h2>
+        <p class="rate-date">7 December 2026 | Erode, Tamil Nadu</p>
+
+        <div class="rate-container">
+
+            <div class="rate-card">
+                <h3>22K Gold</h3>
+                <p>₹12,140</p>
+                <span>Per Gram</span>
+            </div>
+
+            <div class="rate-card">
+                <h3>24K Gold</h3>
+                <p>₹13,254</p>
+                <span>Per Gram</span>
+            </div>
+
+            <div class="rate-card">
+                <h3>Silver</h3>
+                <p>₹161</p>
+                <span>Per Gram</span>
+            </div>
+
+        </div>
+
+        <p class="rate-note">
+            Indicative reference rates only. Prices may change during the day.
+            Making charges, wastage and GST are extra. Please confirm the final
+            rate with your local jeweller.
+        </p>
+    </section>
+
+    <div class="section-title">
+        <h2>Welcome to ZIVARA</h2>
+        <p>Beauty, tradition and elegance in every design.</p>
+    </div>
+
+    <div class="collections">
+
+        <div class="collection-card" onclick="showPage('collections')">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Gold jewellery">
+            <h3>Gold Collection</h3>
+        </div>
+
+        <div class="collection-card" onclick="showPage('collections')">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700" alt="Diamond jewellery">
+            <h3>Diamond Collection</h3>
+        </div>
+
+        <div class="collection-card" onclick="showPage('collections')">
+            <img src="https://marlysilver.com/cdn/shop/files/S11.jpg?v=1716995085&width=1024" alt="Silver jewellery">
+            <h3>Silver Collection</h3>
+        </div>
+
+        <div class="collection-card" onclick="showPage('collections')">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=700" alt="Bridal jewellery">
+            <h3>Bridal Collection</h3>
+        </div>
+
+    </div>
+</div>
+
+<!-- COLLECTIONS PAGE -->
+
+<div id="collections" class="page">
+
+    <div class="banner">
+        <h2>Our Exclusive Collections</h2>
+        <p>Discover jewellery that defines your beauty.</p>
+    </div>
+
+    <div class="filters">
+        <button class="selected" onclick="filterProducts('all',this)">All Jewellery</button>
+        <button onclick="filterProducts('gold',this)">Gold</button>
+        <button onclick="filterProducts('diamond',this)">Diamond</button>
+        <button onclick="filterProducts('platinum',this)">Platinum</button>
+        <button onclick="filterProducts('silver',this)">Silver</button>
+        <button onclick="filterProducts('bridal',this)">Bridal</button>
+        <button onclick="filterProducts('daily',this)">Daily Wear</button>
+    </div>
+
+    <div class="products" id="productList">
+
+        <!-- GOLD -->
+
+        <div class="product-card" data-category="gold">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800" alt="Gold necklace">
+            <h3>Royal Gold Necklace</h3>
+            <p>Traditional necklace for grand occasions.</p>
+        </div>
+
+        <div class="product-card" data-category="gold">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800" alt="Gold earrings">
+            <h3>Golden Drop Earrings</h3>
+            <p>Beautiful earrings with classic styling.</p>
+        </div>
+
+        <div class="product-card" data-category="gold">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800" alt="Gold bracelet">
+            <h3>Classic Gold Bracelet</h3>
+            <p>Elegant bracelet for every occasion.</p>
+        </div>
+
+        <!-- DIAMOND -->
+
+        <div class="product-card" data-category="diamond">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800" alt="Diamond ring">
+            <h3>Diamond Sparkle Ring</h3>
+            <p>Elegant sparkling ring design.</p>
+        </div>
+
+        <div class="product-card" data-category="diamond">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800" alt="Diamond earrings">
+            <h3>Crystal Diamond Earrings</h3>
+            <p>Luxury-inspired earrings.</p>
+        </div>
+
+        <!-- PLATINUM -->
+
+        <div class="product-card" data-category="platinum">
+            <img src="https://www.juwelier.de/product_images/rings/without-stone/classic/66912/image-thumb__66912__product_lb_1600x/vr-231121-14834.cf283a1c.jpg" alt="Platinum rings">
+            <h3>Platinum Couple Rings</h3>
+            <p>Perfect rings for special moments.</p>
+        </div>
+
+        <div class="product-card" data-category="platinum">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800" alt="Platinum ring">
+            <h3>Platinum Diamond Ring</h3>
+            <p>Modern and elegant ring design.</p>
+        </div>
+
+        <div class="product-card" data-category="platinum">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800" alt="Platinum bracelet">
+            <h3>Platinum Bracelet</h3>
+            <p>Simple and luxurious styling.</p>
+        </div>
+
+        <div class="product-card" data-category="platinum">
+            <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=800" alt="Platinum jewellery ring">
+            <h3>Platinum Promise Ring</h3>
+            <p>A beautiful symbol of togetherness.</p>
+        </div>
+
+        <!-- SILVER -->
+
+        <div class="product-card" data-category="silver">
+            <img src="https://siajewellery.com/cdn/shop/articles/Featured_Image_Banner.jpg?v=1673536333" alt="Silver jewellery">
+            <h3>Royal Silver Jewellery</h3>
+            <p>Elegant silver-inspired collection.</p>
+        </div>
+
+        <div class="product-card" data-category="silver">
+            <img src="https://i.etsystatic.com/24534712/r/il/a98338/6522583432/il_570xN.6522583432_rhux.jpg" alt="Oxidised silver set">
+            <h3>Traditional Silver Set</h3>
+            <p>Beautiful traditional oxidised jewellery.</p>
+        </div>
+
+        <!-- BRIDAL -->
+
+        <div class="product-card" data-category="bridal">
+            <img src="https://southtemplejewellery.com/cdn/shop/articles/Gemini_Generated_Image_y7zuqey7zuqey7zu.png?v=1758966254&width=1100" alt="Tamil bridal jewellery">
+            <h3>Traditional Bridal Set</h3>
+            <p>Grand temple jewellery for brides.</p>
+        </div>
+
+        <div class="product-card" data-category="bridal">
+            <img src="https://www.subhalaya.com/cdn/shop/articles/premium-south-indian-bride.png?crop=center&height=1024&v=1780664130&width=1024" alt="South Indian bridal jewellery">
+            <h3>Royal Wedding Look</h3>
+            <p>Beautiful traditional wedding styling.</p>
+        </div>
+
+        <div class="product-card" data-category="bridal">
+            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800" alt="Gold bridal necklace">
+            <h3>Bridal Haram</h3>
+            <p>Traditional long necklace design.</p>
+        </div>
+
+        <div class="product-card" data-category="bridal">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800" alt="Bridal earrings">
+            <h3>Bridal Jhumka</h3>
+            <p>Traditional earrings for brides.</p>
+        </div>
+
+        <!-- DAILY WEAR -->
+
+        <div class="product-card" data-category="daily">
+            <img src="https://www.dylanoaks.com/cdn/shop/files/matching_trinity_set_model.png?v=1778351029" alt="Everyday jewellery">
+            <h3>Everyday Bracelet</h3>
+            <p>Lightweight and elegant accessories.</p>
+        </div>
+
+        <div class="product-card" data-category="daily">
+            <img src="https://marlysilver.com/cdn/shop/files/S11.jpg?v=1716995085&width=1024" alt="Silver everyday jewellery">
+            <h3>Simple Daily Earrings</h3>
+            <p>Beautiful earrings for daily use.</p>
+        </div>
+
+        <div class="product-card" data-category="daily">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=800" alt="Minimal necklace">
+            <h3>Minimal Charm Necklace</h3>
+            <p>Simple and stylish everyday chain.</p>
+        </div>
+
+        <div class="product-card" data-category="daily">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800" alt="Daily necklace">
+            <h3>Elegant Daily Necklace</h3>
+            <p>Perfect for everyday elegance.</p>
+        </div>
+
+        <div class="product-card" data-category="daily">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800" alt="Daily bracelet">
+            <h3>Simple Bracelet</h3>
+            <p>Minimal and comfortable design.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- OUR MODELS PAGE -->
+
+<div id="models" class="page">
+
+    <div class="models-section">
+
+        <div class="section-title">
+            <h2 style="color:#f5d58b">Meet Our ZIVARA Models</h2>
+            <p style="color:white">Beauty, tradition and royal elegance.</p>
+        </div>
+
+        <div class="models-layout">
+
+            <div class="model-card">
+                <img src="https://southtemplejewellery.com/cdn/shop/articles/Gemini_Generated_Image_y7zuqey7zuqey7zu.png?v=1758966254&width=1100" alt="Traditional Tamil bride">
+                <h3>Traditional Tamil Bride</h3>
+                <p>Traditional silk saree and temple jewellery.</p>
+            </div>
+
+            <div class="model-card">
+                <img src="https://www.subhalaya.com/cdn/shop/articles/premium-south-indian-bride.png?crop=center&height=1024&v=1780664130&width=1024" alt="Royal South Indian bride">
+                <h3>Royal Bridal Queen</h3>
+                <p>Elegant traditional bridal ornaments.</p>
+            </div>
+            <div class="model-card">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900" alt="Indian bridal fashion">
+                <h3>Wedding Special</h3>
+                <p>Beautiful wedding jewellery inspiration.</p>
+            </div>
+
+            <div class="model-card">
+                <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=900" alt="Festive Indian fashion">
+                <h3>Celebration Look</h3>
+                <p>Elegant styling for special occasions.</p>
+            </div>
+
+        </div>
+
+        <div class="section-title">
+            <h2 style="color:#f5d58b">The Beauty of Tradition</h2>
+            <p style="color:white">
+                ZIVARA celebrates every woman through timeless jewellery.
+            </p>
+
+            <button class="gold-button"
+                onclick="showPage('collections')">
+                Explore Jewellery →
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- BEST SELLERS PAGE -->
+
+<div id="bestsellers" class="page">
+
+    <div class="banner">
+        <h2>Our Best Sellers</h2>
+        <p>Customer favourites from ZIVARA.</p>
+    </div>
+
+    <div class="products">
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800" alt="Golden ring">
+            <h3>Golden Grace Ring</h3>
+            <p>Elegant and timeless design.</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800" alt="Diamond earrings">
+            <h3>Moonlight Earrings</h3>
+            <p>Perfect for celebrations.</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800" alt="Gold necklace">
+            <h3>Royal Spark Necklace</h3>
+            <p>A statement piece for special occasions.</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800" alt="Gold bracelet">
+            <h3>Classic Gold Bracelet</h3>
+            <p>Graceful and stylish design.</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://marlysilver.com/cdn/shop/files/S11.jpg?v=1716995085&width=1024" alt="Silver jewellery">
+            <h3>Silver Beauty</h3>
+            <p>Our popular silver collection.</p>
+        </div>
+
+        <div class="product-card">
+            <img src="https://www.juwelier.de/product_images/rings/without-stone/classic/66912/image-thumb__66912__product_lb_1600x/vr-231121-14834.cf283a1c.jpg" alt="Platinum rings">
+            <h3>Platinum Promise</h3>
+            <p>Special rings for special moments.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ABOUT US PAGE -->
+
+<div id="about" class="page">
+
+    <div class="banner">
+        <h2>About ZIVARA</h2>
+        <p>Wear Your Elegance.</p>
+    </div>
+
+    <div class="about">
+
+        <h2 style="color:#8b5a32;margin-bottom:20px">
+            About Our Jewellery Boutique
+        </h2>
+
+        <p>
+            Welcome to ZIVARA, where beauty meets craftsmanship.
+            We bring you a wonderful collection of gold, diamond,
+            platinum and silver jewellery.
+        </p>
+
+        <br>
+
+        <p>
+            From traditional bridal ornaments to modern everyday
+            accessories, every design celebrates elegance and
+            individuality.
+        </p>
+
+        <br>
+
+        <p>
+            Our aim is to make every customer feel special,
+            beautiful and confident.
+        </p>
+
+    </br>
+    <br>
+        <p>
+            12,Gandhi nagar,
+            mainroad,kovilpatti,
+            thoothukudi district
+            Tamilnadu-628501,india.
+        </p>
+    </br>
+        <h3 style="color:#9b713b">
+            ZIVARA – Wear Your Elegance.
+        </h3>
+
+    </div>
+</div>
+
+<!-- CONTACT PAGE -->
+
+<div id="contact" class="page">
+
+    <div class="banner">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you!</p>
+    </div>
+
+    <div class="contact-section">
+
+        <h2>Get in Touch</h2>
+
+        <p><b>ZIVARA Jewellery Boutique</b></p>
+        <p>
+            12,Gandhi nagar,
+            mainroad,kovilpatti,
+            thoothukudi district
+            Tamilnadu-628501,india.
+        </p>
+
+        <p>
+            Phone:
+            <a href="tel:9876543210">9876543210</a>
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:zivara@gmail.com">zivara@gmail.com</a>
+        </p>
+
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/zivara/"
+            target="_blank">@zivara</a>
+        </p>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 <span>ZIVARA</span> Jewellery Boutique
+        | Wear Your Elegance.Designed by Mahalakshmi,Maheswari.
+    </p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId, clickedLink) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav a").forEach(function(link) {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    } else {
+        document.querySelectorAll("nav a").forEach(function(link) {
+
+            const names = {
+                home: "Home",
+                collections: "Collections",
+                models: "Our Models",
+                bestsellers: "Best Sellers",
+                about: "About Us",
+                contact: "Contact"
+            };
+
+            if (link.textContent.trim() === names[pageId]) {
+                link.classList.add("active");
+            }
+        });
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    history.replaceState(null, "", "#" + pageId);
+}
+
+/* COLLECTION FILTER */
+
+function filterProducts(category, button) {
+
+    document.querySelectorAll(
+        "#productList .product-card"
+    ).forEach(function(product) {
+
+        if (category === "all" ||
+            product.dataset.category === category) {
+
+            product.style.display = "block";
+
+        } else {
+
+            product.style.display = "none";
+        }
+
+    });
+
+    document.querySelectorAll(".filters button").forEach(function(btn) {
+        btn.classList.remove("selected");
+    });
+
+    if (button) {
+        button.classList.add("selected");
+    }
+}
+
+/* BROWSER BACK AND FORWARD */
+
+window.addEventListener("hashchange", function() {
+
+    const pageId = location.hash.substring(1);
+
+    if (document.getElementById(pageId)) {
+        showPage(pageId);
+    }
+
+});
+
+/* OPEN PAGE USING URL */
+
+window.addEventListener("load", function() {
+
+    const pageId = location.hash.substring(1);
+
+    if (document.getElementById(pageId)) {
+        showPage(pageId);
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasty Tamil Nadu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf3;
+    color: #333;
+}
+
+/* NAVBAR */
+
+header {
+    background: #8b2500;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffcc66;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc66;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 430px;
+    background: linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1400")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #ff9f1c;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* SECTION */
+
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #8b2500;
+    margin-bottom: 30px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: block;
+    margin: 0 auto 25px;
+    padding: 13px;
+    width: min(100%, 450px);
+    border: 2px solid #e7b36d;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+/* CATEGORY */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ffe2b8;
+    cursor: pointer;
+}
+
+.categories button:hover,
+.categories button.selected {
+    background: #8b2500;
+    color: white;
+}
+
+/* FOOD CARDS */
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000015;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 18px;
+}
+
+.food-info h3 {
+    color: #8b2500;
+    margin-bottom: 9px;
+}
+
+.food-info p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #e36b00;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.food-info button {
+    background: #8b2500;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.food-info button:hover {
+    background: #e36b00;
+}
+
+/* ABOUT */
+
+.about {
+    background: #fff0d9;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact input,
+.contact textarea {
+    display: block;
+    width: min(100%, 450px);
+    padding: 13px;
+    margin: 12px auto;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.contact button {
+    background: #8b2500;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CART */
+
+.cart {
+    text-align: center;
+    background: #fff0d9;
+}
+
+#cartItems {
+    margin: 15px;
+    line-height: 2;
+}
+
+/* FOOTER */
+
+footer {
+    background: #541700;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">🍔 TASTY TAMIL NADU</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Food Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+
+<div class="hero" id="home">
+    <div>
+        <h1>Welcome to Tasty Tamil Nadu!</h1>
+        <p>Explore the delicious world of Tamil Nadu's favourite fast foods.</p>
+        <a href="#menu" class="btn">Explore Foods</a>
+    </div>
+</div>
+
+<!-- FOOD MENU -->
+
+<section id="menu">
+
+    <h2 class="section-title">Our Delicious Food Menu 🍕</h2>
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="🔍 Search your favourite food..."
+        oninput="searchFood()"
+    >
+
+    <div class="categories">
+        <button class="selected" onclick="filterFood('all',this)">All Foods</button>
+        <button onclick="filterFood('south',this)">South Indian</button>
+        <button onclick="filterFood('chinese',this)">Chinese</button>
+        <button onclick="filterFood('street',this)">Street Food</button>
+        <button onclick="filterFood('western',this)">Western</button>
+    </div>
+
+    <div class="food-container" id="foodContainer">
+
+        <!-- SOUTH INDIAN -->
+
+        <div class="food-card" data-category="south">
+            <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=600" alt="Masala Dosa">
+            <div class="food-info">
+                <h3>Masala Dosa</h3>
+                <p>Crispy dosa with spicy potato masala.</p>
+                <div class="price">₹80</div>
+                <button onclick="addCart('Masala Dosa',80)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="south">
+            <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=600" alt="Idli">
+            <div class="food-info">
+                <h3>Idli & Vada</h3>
+                <p>Soft idlis and crispy vada with chutney.</p>
+                <div class="price">₹50</div>
+                <button onclick="addCart('Idli & Vada',50)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="south">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Parotta">
+            <div class="food-info">
+                <h3>Parotta</h3>
+                <p>Flaky layered parotta with salna.</p>
+                <div class="price">₹60</div>
+                <button onclick="addCart('Parotta',60)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="south">
+            <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600" alt="Biryani">
+            <div class="food-info">
+                <h3>Chicken Biryani</h3>
+                <p>Spicy and flavourful Tamil-style biryani.</p>
+                <div class="price">₹150</div>
+                <button onclick="addCart('Chicken Biryani',150)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="south">
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=600" alt="Kothu Parotta">
+            <div class="food-info">
+                <h3>Kothu Parotta</h3>
+                <p>Chopped parotta mixed with spicy masala.</p>
+                <div class="price">₹120</div>
+                <button onclick="addCart('Kothu Parotta',120)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- CHINESE -->
+
+        <div class="food-card" data-category="chinese">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600" alt="Fried Rice">
+            <div class="food-info">
+                <h3>Chicken Fried Rice</h3>
+                <p>Delicious rice with chicken and vegetables.</p>
+                <div class="price">₹130</div>
+                <button onclick="addCart('Chicken Fried Rice',130)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="chinese">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600" alt="Noodles">
+            <div class="food-info">
+                <h3>Veg Noodles</h3>
+                <p>Hot and spicy noodles with vegetables.</p>
+                <div class="price">₹100</div>
+                <button onclick="addCart('Veg Noodles',100)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="chinese">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600" alt="Momos">
+            <div class="food-info">
+                <h3>Veg Momos</h3>
+                <p>Steamed momos served with spicy sauce.</p>
+                <div class="price">₹80</div>
+                <button onclick="addCart('Veg Momos',80)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- STREET FOOD -->
+
+        <div class="food-card" data-category="street">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+            <div class="food-info">
+                <h3>Street Burger</h3>
+                <p>Delicious burger with vegetables and sauce.</p>
+                <div class="price">₹100</div>
+                <button onclick="addCart('Street Burger',100)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="street">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+            <div class="food-info">
+                <h3>Cheese Pizza</h3>
+                <p>Hot pizza topped with cheese and vegetables.</p>
+                <div class="price">₹180</div>
+                <button onclick="addCart('Cheese Pizza',180)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="street">
+            <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600" alt="Shawarma">
+            <div class="food-info">
+                <h3>Chicken Shawarma</h3>
+                <p>Juicy chicken wrapped with fresh vegetables.</p>
+                <div class="price">₹120</div>
+                <button onclick="addCart('Chicken Shawarma',120)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="street">
+            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" alt="Samosa">
+            <div class="food-info">
+                <h3>Samosa</h3>
+                <p>Crispy snack with spicy potato filling.</p>
+                <div class="price">₹20</div>
+                <button onclick="addCart('Samosa',20)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- WESTERN -->
+
+        <div class="food-card" data-category="western">
+            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="French Fries">
+            <div class="food-info">
+                <h3>French Fries</h3>
+                <p>Crispy golden potato fries.</p>
+                <div class="price">₹90</div>
+                <button onclick="addCart('French Fries',90)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="western">
+            <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600" alt="Sandwich">
+            <div class="food-info">
+                <h3>Cheese Sandwich</h3>
+                <p>Grilled sandwich with cheese and vegetables.</p>
+                <div class="price">₹90</div>
+                <button onclick="addCart('Cheese Sandwich',90)">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+    <p id="noResults" style="display:none;text-align:center;margin:25px;">No food items found.</p>
+</section>
+
+<!-- CART -->
+
+<section class="cart" id="cart">
+    <h2 class="section-title">🛒 Your Shopping Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <br>
+    <button class="btn" onclick="placeOrder()">Place Order</button>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <h2 class="section-title">About Us</h2>
+    <p>
+        Welcome to Tasty Tamil Nadu! We bring together the
+        delicious fast foods and street foods loved across
+        Tamil Nadu. From spicy Kothu Parotta to tasty
+        Chicken Biryani, crispy Dosa, Pizza and Shawarma,
+        explore different flavours in one place.
+    </p>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Enter Your Name" required>
+        <input type="email" placeholder="Enter Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>🍔 TASTY TAMIL NADU</h3>
+    <p>Bringing Tamil Nadu's Favourite Foods Together!</p>
+    <p>© 2026 Tasty Tamil Nadu. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// FOOD FILTER
+
+function filterFood(category, button) {
+
+    let cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(card => {
+        if(category === "all" ||
+           card.dataset.category === category) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("selected"));
+
+    button.classList.add("selected");
+
+    document.getElementById("search").value = "";
+    document.getElementById("noResults").style.display = "none";
+}
+
+// SEARCH FOOD
+
+function searchFood() {
+
+    let search = document.getElementById("search")
+    .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".food-card");
+    let count = 0;
+
+    cards.forEach(card => {
+        let name = card.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if(name.includes(search)) {
+            card.style.display = "block";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    document.querySelectorAll(".categories button")
+    .forEach(btn => btn.classList.remove("selected"));
+
+    document.getElementById("noResults").style.display =
+        count === 0 ? "block" : "none";
+}
+
+// CART
+
+let cart = [];
+let total = 0;
+
+function addCart(name, price) {
+
+    cart.push({name, price});
+    total += price;
+
+    document.getElementById("cartCount")
+    .innerText = cart.length;
+
+    updateCart();
+
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+
+    let items = document.getElementById("cartItems");
+
+    items.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        items.innerHTML +=
+        `<p>${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">Remove</button>
+        </p>`;
+    });
+
+    if(cart.length === 0) {
+        items.innerText = "Your cart is empty.";
+    }
+
+    document.getElementById("total").innerText = total;
+}
+
+function removeItem(index) {
+
+    total -= cart[index].price;
+    cart.splice(index, 1);
+
+    document.getElementById("cartCount")
+    .innerText = cart.length;
+
+    updateCart();
+}
+
+function placeOrder() {
+
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Thank you! Your order has been placed. Total: ₹" + total);
+
+    cart = [];
+    total = 0;
+
+    document.getElementById("cartCount").innerText = 0;
+    updateCart();
+}
+
+// CONTACT FORM
+
+function sendMessage(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been submitted.");
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
